@@ -5,7 +5,6 @@ A small loan EMI calculator. Enter a loan amount, annual interest rate and tenur
 ## Run it
 
 ```bash
-flutter create . --platforms=web,android,ios   # one-time: generates platform folders
 flutter pub get
 flutter run -d chrome        # or any device
 flutter test                 # unit tests for the maths and validation
