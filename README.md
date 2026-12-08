@@ -14,10 +14,19 @@ flutter test                 # unit tests for the maths and validation
 
 EMI uses the standard reducing-balance formula:
 
+```text
+EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)
 ```
-EMI = P * r * (1 + r)^n / ((1 + r)^n - 1)
-r = annual rate / 12 / 100,   n = tenure in months
-```
+
+- `P` is the principal loan amount.
+- `r` is the monthly interest rate. It is calculated from the annual rate as `annual rate / 12 / 100`.
+- `n` is the tenure in months.
+
+For example, a loan of 100,000 at 12% annual interest for 12 months has:
+
+- `r = 12 / 12 / 100 = 0.01`
+- `n = 12`
+- EMI ≈ 8,884.88
 
 - Total payment = EMI x n
 - Total interest = Total payment - P
