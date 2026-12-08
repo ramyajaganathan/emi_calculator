@@ -40,13 +40,17 @@ For example, a loan of 100,000 at 12% annual interest for 12 months has:
 | Rate   | Number between 0.1% and 50% |
 | Tenure | Whole number, 1 to 30 years (or 1 to 360 months) |
 
-Errors show under each field as you type (after you first touch it) and again on **Calculate**. Results are hidden while any input is invalid. Input filters also block letters and extra decimal places. Changing the Years/Months toggle re-validates the tenure.
+Errors show under each field after you first touch it. The estimate and repayment schedule update as soon as all inputs are valid; results are hidden while any input is invalid. Input filters also block invalid characters. Changing the Years/Months toggle preserves the entered duration.
 
 ## Structure
 
-- `lib/emi_logic.dart` - pure Dart: EMI calculation, validators, INR formatting. No Flutter imports, so it is easy to test.
-- `lib/main.dart` - UI (`EmiCalculator` widget plus the demo app).
-- `test/emi_logic_test.dart` - checks EMI figures, validation edge cases and formatting.
+- `lib/emi_logic.dart` - pure Dart domain logic for EMI calculations, amortization, validation and INR formatting; no Flutter imports.
+- `lib/main.dart` - app entry, calculator state and input flow; applies `AppTheme.light` through `MaterialApp`.
+- `lib/core/theme.dart` - centralized color scheme and shared input/card decoration.
+- `lib/core/scroll_behavior.dart` - enables content-drag scrolling with mouse and trackpad.
+- `lib/ui/amortization_schedule_panel.dart` - repayment schedule, yearly breakdown and balance chart.
+- `lib/ui/calculator_panel.dart` and `lib/ui/calculator_formatters.dart` - themed panel and date/currency labels.
+- `test/emi_logic_test.dart` and `test/widget_test.dart` - domain behavior and calculator flow.
 
 ## Design choices and trade-offs
 
